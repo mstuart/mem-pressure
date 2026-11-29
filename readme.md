@@ -74,7 +74,7 @@ Emitted when `heapUsed / heapTotal` exceeds the threshold. The listener receives
 
 #### .start()
 
-Start monitoring memory usage. Returns `this` for chaining.
+Start monitoring memory usage. Returns `this` for chaining. The polling timer does not keep the Node.js process alive on its own.
 
 #### .stop()
 
