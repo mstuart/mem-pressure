@@ -70,7 +70,7 @@ Polling interval in milliseconds, at most 2147483647. Larger values throw `Range
 
 ##### `'pressure'`
 
-Emitted when `heapUsed / heapTotal` exceeds the threshold. The listener receives a `CustomEvent` with `detail` set to a `MemorySnapshot` object.
+Emitted on every polling interval when `heapUsed / heapTotal` is at or above the threshold, not just when it first crosses it. The listener receives a `CustomEvent` with `detail` set to a `MemorySnapshot` object.
 
 #### .start()
 
