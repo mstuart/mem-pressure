@@ -38,7 +38,7 @@ export interface MemoryMonitorOptions {
 	*/
   interval?: number;
   /**
-	Heap usage ratio (0-1) at which to emit `'pressure'` events.
+	Heap usage ratio (0-1) at or above which every poll emits a `'pressure'` event.
 
 	@default 0.85
 	*/
