@@ -1,8 +1,6 @@
 import { expectError, expectType } from "tsd";
-import MemoryMonitor, {
-  getMemorySnapshot,
-  type MemorySnapshot,
-} from "./index.js";
+import type { MemorySnapshot } from "./index.js";
+import MemoryMonitor, { getMemorySnapshot } from "./index.js";
 
 // GetMemorySnapshot
 const snapshot = getMemorySnapshot();
