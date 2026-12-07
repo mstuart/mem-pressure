@@ -78,6 +78,7 @@ export default class MemoryMonitor extends EventTarget {
     type: "pressure",
     callback:
       | ((this: MemoryMonitor, event: MemoryPressureEvent) => void)
+      | { handleEvent: (event: MemoryPressureEvent) => void }
       | null,
     options?: AddEventListenerOptions | boolean
   ): void;
@@ -91,6 +92,7 @@ export default class MemoryMonitor extends EventTarget {
     type: "pressure",
     callback:
       | ((this: MemoryMonitor, event: MemoryPressureEvent) => void)
+      | { handleEvent: (event: MemoryPressureEvent) => void }
       | null,
     options?: EventListenerOptions | boolean
   ): void;
