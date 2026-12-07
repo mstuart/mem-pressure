@@ -40,6 +40,21 @@ monitor.addEventListener("pressure", (event) => {
 monitor.removeEventListener("pressure", (event) => {
   expectType<MemorySnapshot>(event.detail);
 });
+monitor.addEventListener("pressure", {
+  handleEvent(event) {
+    expectType<MemorySnapshot>(event.detail);
+  },
+});
+monitor.removeEventListener("pressure", {
+  handleEvent(event) {
+    expectType<MemorySnapshot>(event.detail);
+  },
+});
 monitor.addEventListener("custom", (event) => {
   expectType<Event>(event);
+});
+monitor.addEventListener("custom", {
+  handleEvent(event) {
+    expectType<Event>(event);
+  },
 });

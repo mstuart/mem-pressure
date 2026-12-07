@@ -139,6 +139,23 @@ test("stop can be called without start", (t) => {
 
 // Pressure event test
 
+test("pressure event supports removable listener objects", (t) => {
+  const monitor = new MemoryMonitor();
+  const snapshot = getMemorySnapshot();
+  const received = [];
+  const listener = {
+    handleEvent(event) {
+      received.push(event.detail);
+    },
+  };
+  monitor.addEventListener("pressure", listener);
+  monitor.dispatchEvent(new CustomEvent("pressure", { detail: snapshot }));
+  monitor.removeEventListener("pressure", listener);
+  monitor.dispatchEvent(new CustomEvent("pressure", { detail: snapshot }));
+  t.is(received.length, 1);
+  t.is(received[0], snapshot);
+});
+
 test("emits pressure event when threshold is low", async (t) => {
   t.timeout(5000);
   const monitor = new MemoryMonitor({ interval: 50, threshold: 0 });
